@@ -1,5 +1,5 @@
 title: EkrUp's blog
-description: "A blog about technology, coding, and everything in between."
+description: "Hands-on security research by EkrUp: Windows internals, Rust, eBPF, digital forensics, CTF writeups, and blue team certification experience."
 logo_img: "/assets/img/favicon.webp"
 profile_img: "/assets/img/profile.webp"
 
@@ -9,7 +9,29 @@ github_username: 3krup
 twitter_username: ekrup_
 
 
-baseurl:
+url: "https://ekrup.xyz"
+baseurl: ""
+lang: en
+locale: en_US
+timezone: Europe/Belgrade
+
+author:
+  name: EkrUp
+  url: "https://github.com/3krup"
+  twitter: ekrup_
+
+twitter:
+  username: ekrup_
+  card: summary_large_image
+
+social:
+  name: EkrUp
+  links:
+    - "https://github.com/3krup"
+    - "https://twitter.com/ekrup_"
+
+# For Search Console's HTML-tag verification, paste only the content value here.
+# google_site_verification: "your-verification-token"
 
 # Build settings
 plugins:
@@ -34,6 +56,13 @@ defaults:
     values:
       layout: "page"
       date: "1900-01-01"
+  -
+    scope:
+      path: "_pages/Blog"
+      type: "pages"
+    values:
+      seo:
+        type: BlogPosting
 
 # Markdown newline activator 
 kramdown:

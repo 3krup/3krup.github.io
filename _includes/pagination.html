@@ -30,9 +30,9 @@
                         {% endif %}
                     </div>
                     <div class="box_contents">
-                        <a href="{{ sub_page.url | prepend: site.baseurl }}"><h1 class="title_post">{{ sub_page.title }}</h1></a>
+                        <a href="{{ sub_page.url | prepend: site.baseurl }}"><h2 class="title_post">{{ sub_page.title | escape }}</h2></a>
                         <a href="{{ sub_page.url | prepend: site.baseurl }}" class="txt_post">
-                            {{ sub_page.content | markdownify | strip_html }}
+                            {{ sub_page.description | default: sub_page.excerpt | default: sub_page.content | markdownify | strip_html | normalize_whitespace | truncate: 220 | escape }}
                         </a>
                         <div class="info-post">
                             {%- assign sub_page_tree = sub_page.path | split: "/" -%}

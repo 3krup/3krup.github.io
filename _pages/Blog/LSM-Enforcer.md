@@ -1,5 +1,6 @@
 ---
 title: "Building a Linux Security Module in Rust: Blocking Ptrace with eBPF"
+description: "Build an eBPF Linux Security Module with Rust and Aya to restrict ptrace, allow trusted debugger binaries by inode and device, and log denied attempts."
 date: "2026-03-31"
 tags:
     - [EBPF]
@@ -7,6 +8,11 @@ tags:
     - [Linux]
     - [Blue Team]
 thumbnail: "/assets/img/thumbnail/lsmenf.jpg"
+image:
+  path: "/assets/img/thumbnail/lsmenf.jpg"
+  alt: "Linux Security Module project using Rust and eBPF"
+related_posts:
+  - /Blog/VEH-detecting.html
 bookmark: true
 ---
 

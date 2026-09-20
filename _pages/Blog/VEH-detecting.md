@@ -1,5 +1,6 @@
 ---
-title: "Undetected Is Not Invisible: Looking for VEH Debuggers with Rust"
+title: "Detecting VEH Debuggers on Windows with Rust"
+description: "Detecting GhostDebug with Rust: inspect Windows VEH handlers, loaded modules, executable private memory, and INT3 breakpoints, with test results and limitations."
 date: "2026-09-04"
 tags:
     - [Windows]
@@ -8,6 +9,12 @@ tags:
     - [Blue Team]
     - [Anti-Debugging]
 thumbnail: "/assets/img/veh-detection/thumbnail.webp"
+image:
+  path: "/assets/img/veh-detection/thumbnail.webp"
+  alt: "VEH debugger detection on Windows with Rust"
+related_posts:
+  - /Blog/LSM-Enforcer.html
+  - /Blog/SCC2026-Quals-Writeup.html
 bookmark: true
 ---
 

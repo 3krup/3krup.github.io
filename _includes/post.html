@@ -44,7 +44,24 @@
     {%- endfor -%}
 </div>
 <main>
+    {% if page.seo.type == 'BlogPosting' %}
+    {%- assign post_author = page.author | default: site.author -%}
+    <p class="post-byline">By {% if post_author.url %}<a rel="author" href="{{ post_author.url | escape }}">{{ post_author.name | default: post_author | escape }}</a>{% else %}{{ post_author.name | default: post_author | escape }}{% endif %}</p>
+    {% endif %}
     {{ content }}
+    {% if page.related_posts.size > 0 %}
+    <section aria-labelledby="related-posts-heading">
+        <h2 id="related-posts-heading">Related articles</h2>
+        <ul>
+            {% for related_url in page.related_posts %}
+                {% assign related_post = site.pages | where: 'url', related_url | first %}
+                {% if related_post %}
+                <li><a href="{{ related_post.url | relative_url }}">{{ related_post.title | escape }}</a></li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
     <!-- see https://giscus.app/ -->
     <div class="giscus" id="giscus" style="margin: 4rem auto;"></div>
 

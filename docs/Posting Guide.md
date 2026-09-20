@@ -3,6 +3,61 @@
 This section deals with the step-by-step process of how to write and publish posts on your site.
 <br></br>
 
+## SEO metadata for this blog
+
+Articles in `_pages/Blog/` inherit the author and `BlogPosting` structured-data type
+from `_config.yml`. Use a clear title that names the topic and a unique one- or
+two-sentence description. Keep published filenames stable so existing links work.
+
+```yml
+---
+title: "Detecting VEH Debuggers on Windows with Rust"
+description: "A practical Windows debugger detection experiment using Rust, VEH handlers, executable memory, and INT3 breakpoint scanning."
+date: "2026-09-04"
+tags:
+  - Windows
+  - Rust
+thumbnail: "/assets/img/veh-detection/thumbnail.webp"
+image:
+  path: "/assets/img/veh-detection/thumbnail.webp"
+  alt: "VEH debugger detection on Windows with Rust"
+related_posts:
+  - /Blog/LSM-Enforcer.html
+bookmark: true
+---
+```
+
+`thumbnail` controls the theme's article banner; `image` controls the image in
+Open Graph, Twitter cards, and article structured data. Keep them in sync.
+Use images you own or have permission to reuse. Add descriptive alt text to
+screenshots in the article too.
+
+The layout supplies the article's H1 title, so start article sections at `##`.
+`related_posts` takes existing article URLs and renders links with their titles.
+Only add `last_modified_at: "YYYY-MM-DD"` when the article actually receives a
+substantial update; do not refresh it automatically on every build.
+
+## Google Search Console setup after publishing
+
+1. Open [Google Search Console](https://search.google.com/search-console/) and add
+   `ekrup.xyz` as a domain property. Verify it using the DNS TXT record Google gives
+   you. Alternatively, use a URL-prefix property for `https://ekrup.xyz/`; for HTML
+   tag verification, put its token in `google_site_verification` in `_config.yml`
+   and publish the change.
+2. Submit `https://ekrup.xyz/sitemap.xml` in the Sitemaps report.
+3. Inspect an article's full URL, run the live test, and request indexing.
+4. Check indexing and search-performance reports for errors, impressions, clicks,
+   and the queries people use to find your articles.
+
+The site generates canonical URLs, article metadata, and the sitemap at build
+time. `robots.txt` also advertises the sitemap. The empty Projects page and the
+404 page have `noindex` and are excluded from the sitemap. Remove `noindex: true`
+and `sitemap: false` from the Projects front matter once it contains useful content.
+
+See Google's [sitemap submission guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+and [indexing request guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+Submission helps discovery but does not guarantee indexing or search rankings.
+
 ## Make `_pages` directory
 Create a directory named `_pages` in root if you do not have it.
 

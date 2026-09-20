@@ -1,11 +1,18 @@
 ---
 title: "SCC 2026 Quals Writeup: Forensics Challenges Walkthrough"
+description: "Solutions to three SCC 2026 forensics challenges: DNS exfiltration in PCAPs, COM hijacking and memory analysis, and Chrome App-Bound Encryption."
 date: "2026-03-22"
 tags:
     - [CTF]
     - [Writeup]
     - [Security]
 thumbnail: "https://sajberheroj.rs/wp-content/uploads/2022/02/main_sajberheroj--468x328.png"
+image:
+  path: "https://sajberheroj.rs/wp-content/uploads/2022/02/main_sajberheroj--468x328.png"
+  alt: "SCC cybersecurity competition"
+related_posts:
+  - /Blog/HTB-CDSA.html
+  - /Blog/VEH-detecting.html
 bookmark: true
 ---
 
@@ -71,7 +78,7 @@ Initial triage begins by identifying the active surrogate process. Given the sym
 ```bash
   vol -f dump.raw windows.pslist
 ```
-![Volatility output](/assets/img/vol1.png)
+![Volatility process listing used to identify the suspicious process](/assets/img/vol1.png)
 PID is 9392
 
 **2. Extraction of Shard 1: Registry Analysis**
@@ -79,7 +86,7 @@ The first fragment is hidden within the User's Registry hive, specifically under
 ```bash
   vol -f dump.raw windows.registry.printkey --key "Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\FolderMode"
 ```
-![Volatility output](/assets/img/vol2.png)
+![Volatility registry analysis revealing the InternalID flag fragment](/assets/img/vol2.png)
 Result: `InternalID` = `SCC{d34d_`
 
 **3. Extraction of Shard 2: Environment Variables**
@@ -87,7 +94,7 @@ The second fragment is stored in the Environment Block of the hijacked process.
 ```bash
   vol -f dump.raw windows.environ --pid 9392
 ```
-![Volatility output](/assets/img/vol3.png)
+![Volatility environment variables showing the COMPLUS_Version flag fragment](/assets/img/vol3.png)
 Result: `COMPLUS_Version` = `DLLs_t3ll_`
 **4. Memory Analysis: Locating Shard 3**
 The final shard is stored within a memory-mapped file that does not have a standard .dll extension, making it invisible to basic module listing.
@@ -95,7 +102,7 @@ Step A: VAD Enumeration
 ```bash
   vol -f dump.raw windows.vadinfo --pid 9392 | grep "IconCache_x64.bin"
 ```
-![Volatility output](/assets/img/vol4.png)
+![Volatility VAD listing locating the IconCache_x64.bin memory mapping](/assets/img/vol4.png)
 Identify the base address of `IconCache_x64.bin` (e.g., `0x7fff0b830000`).
 Step B: Memory Region Extraction
 ```bash
@@ -167,6 +174,5 @@ AuthToken: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmF
 `SCC{n0_m0r3_m1lk_f0r_th3s3_3xp053d_c00k135}`
 
 ---
-
 
 

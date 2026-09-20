@@ -1,13 +1,19 @@
 ---
-title: "My Path to the HTB CDSA Certification: How I Passed and What I Learned"
+title: "HTB CDSA Exam Review: My Preparation and How I Passed"
+description: "My HTB CDSA exam experience: SOC Analyst path preparation, note-taking, the seven-day investigation, incident report writing, and practical tips."
 date: "2025-09-08"
 tags:
     - [Certifications]
     - [HTB]
     - [Blue Team]
     - [CDSA]
-thumbnail: "https://www.hackthebox.com/storage/blog/ceWOP6W5gJqYVSDRjS1h88NRVOu7KKJb.jpg"
+thumbnail: "https://www.hackthebox.com/hubfs/Imported_Blog_Media/ceWOP6W5gJqYVSDRjS1h88NRVOu7KKJb-1.jpg"
 bookmark: true
+image:
+  path: "https://www.hackthebox.com/hubfs/Imported_Blog_Media/ceWOP6W5gJqYVSDRjS1h88NRVOu7KKJb-1.jpg"
+  alt: "Hack The Box CDSA certification"
+related_posts:
+  - /Blog/SCC2026-Quals-Writeup.html
 
 ---
 
