@@ -34,6 +34,11 @@ social:
 # google_site_verification: "your-verification-token"
 
 # Build settings
+# GitHub Pages otherwise turns README.md into another root page because the
+# actual homepage is in the pages collection, duplicating / in sitemap.xml.
+readme_index:
+  enabled: false
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap
