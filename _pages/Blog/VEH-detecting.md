@@ -13,6 +13,7 @@ image:
   path: "/assets/img/veh-detection/thumbnail.webp"
   alt: "VEH debugger detection on Windows with Rust"
 related_posts:
+  - /Blog/VEH-Memory-Forensics
   - /Blog/LSM-Enforcer.html
   - /Blog/SCC2026-Quals-Writeup.html
 bookmark: true
@@ -605,7 +606,7 @@ A debugger could manually map its code instead of calling `LoadLibrary`, removin
 
 ### 10.4 Different exception hooks
 
-A tool could avoid a normal VEH registration and hook an exception-dispatch routine such as `KiUserExceptionDispatcher`. My detector does not check that path.
+A tool could avoid a normal VEH registration and hook an exception-dispatch routine such as `KiUserExceptionDispatcher`. My detector does not check that path. I added that check later, in a [memory forensics follow-up](/Blog/VEH-Memory-Forensics#72-hooks-on-kiuserexceptiondispatcher).
 
 ### 10.5 Breakpoint coverage
 
@@ -628,6 +629,8 @@ A user-mode scanner cannot reliably inspect every protected process or defend it
 GhostDebug kept `IsDebuggerPresent`, the debug port, and the debug object clean, but it still changed the target by loading a DLL, registering a VEH callback, leaving an executable private allocation, and replacing an instruction byte with `0xCC`. Correlating those changes made the attachment visible without treating any single observation as proof.
 
 Callback enumeration provided the strongest evidence and the greatest fragility because it relies on undocumented ntdll behavior. That tradeoff is acceptable for this experiment, but a production detector would need broader Windows-version testing and finer collection-completeness tracking.
+
+The follow-up, [Who Handles the Handlers?](/Blog/VEH-Memory-Forensics), moves the same idea into a Volatility 3 plugin that works on memory dumps instead of a live process.
 
 ---
 
