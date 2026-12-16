@@ -12,7 +12,7 @@ tags:
     - [Blue Team]
 thumbnail: "/assets/img/veh-memory/thumbnail.webp"
 image:
-  path: "/assets/img/veh-memory/og-card.jpg"
+  path: "/assets/img/veh-memory/social.jpg"
   alt: "Who Handles the Handlers? Volatility 3 exceptionhooks output finding VEH handlers in a Windows memory dump"
 related_posts:
   - /Blog/VEH-detecting.html
